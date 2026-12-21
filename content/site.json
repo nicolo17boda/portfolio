@@ -1,0 +1,25 @@
+{
+  "name": "Nicolò",
+  "brand": "nik0z",
+  "url": "https://www.nik0z.it",
+  "bio": "Studio Design della Comunicazione al Politecnico di Milano e mi occupo di identità visiva, tipografia e progetti digitali.",
+  "email": "",
+  "links": [],
+  "cv": "",
+  "portrait": "",
+  "legalName": "",
+  "vat": "",
+  "address": "",
+  "registrations": "",
+  "privacy": {"approved": false, "sections": []},
+  "education": [
+    ["In corso", "Politecnico di Milano", "Laurea triennale in Design della Comunicazione"],
+    ["Diploma", "Istituto Leardi", "Grafica e Comunicazione"]
+  ],
+  "experience": [
+    ["Set. 2026 — oggi", "Graphic designer", "Esperienza professionale in corso."],
+    ["2025", "Track and Field Academy", "Sviluppo del sito web."],
+    ["2024", "Grafica e fotografia", "Progettazione di un’infografica outdoor per un’agenzia immobiliare e servizio fotografico a Torino."],
+    ["2023", "DeGrafic", "Tirocinio come junior graphic designer. Supporto all’identità visiva di un ristorante e alla preparazione dei materiali per la stampa."]
+  ]
+}

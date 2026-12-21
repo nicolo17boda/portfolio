@@ -1,0 +1,18 @@
+{
+  "status": "draft",
+  "title": "Titolo del progetto",
+  "slug": "titolo-del-progetto",
+  "year": "2026",
+  "category": "Identità visiva",
+  "description": "Una breve descrizione del progetto.",
+  "role": "Graphic design",
+  "featured": false,
+  "order": 1,
+  "cover": null,
+  "context": "",
+  "development": "",
+  "result": "",
+  "blocks": [],
+  "credits": [],
+  "links": []
+}
