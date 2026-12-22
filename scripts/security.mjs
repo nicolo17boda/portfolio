@@ -39,7 +39,7 @@ export async function assertPublishable(directory, publicRoot = directory) {
     else if (
       !entry.isFile() ||
       (!allowed.has(path.extname(entry.name).toLowerCase()) &&
-        !(directory === publicRoot && entry.name === 'theme.js'))
+        !(directory === publicRoot && ['theme.js', 'interactions.js'].includes(entry.name)))
     ) {
       throw new Error(`Tipo di file non pubblicabile: ${file}`);
     }

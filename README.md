@@ -68,3 +68,11 @@ Verifica visiva desktop/smartphone e controllo rete/storage nel browser **ancora
 Palette: blu `#00162b` e grigio chiaro `#efefef`. Logo SVG fornito dal proprietario, geometria invariata e colori adattati: `public/brand/logo.svg` (marchio blu senza riquadro), `mark.svg` (blu trasparente), `mark-light.svg` (chiaro trasparente). Favicon derivata dallo stesso simbolo. Il font Plus Jakarta Sans è locale, con subset latino e latino esteso e pesi variabili 200–800; nessuna richiesta a Google Fonts durante la navigazione. Fonte e licenza: https://github.com/google/fonts/tree/main/ofl/plusjakartasans.
 
 Il tasto sole/luna nell’intestazione cambia il tema di tutte le pagine. La prima visita segue la preferenza del dispositivo; una scelta manuale viene ricordata localmente. Il marchio è trasparente e usa il colore del testo. Senza JavaScript il sito resta navigabile e segue il tema del dispositivo, senza mostrare un tasto inattivo.
+
+## Evoluzione editoriale — dicembre 2026
+
+Vedi `DESIGN-SYSTEM.md` per griglia, identità e interazioni. Categorie configurabili in `content/site.json`; l’archivio mostra filtri delle categorie con lavori pubblicati. Il sistema di gestione resta locale: modifica JSON e copia i media nella cartella del progetto, quindi genera il sito. Non è presente un pannello web.
+
+Campi facoltativi aggiuntivi dei progetti: `client`, `objectives`, `concept`, `seoTitle`, `seoDescription`. Le interazioni sono in `public/interactions.js`; nessuna dipendenza esterna aggiunta.
+
+Verifica di questa revisione: generazione completata con runtime integrato; esecuzione suite bloccata dal runtime (`process is not defined`, Node/npm non disponibili nel PATH). Verifica visuale alle diverse dimensioni e audit WCAG ancora da completare. Nessuna pubblicazione effettuata. Recapito, CV, software e profili devono essere forniti prima del lancio.

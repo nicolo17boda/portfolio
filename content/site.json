@@ -11,14 +11,33 @@
   "vat": "",
   "address": "",
   "registrations": "",
-  "privacy": { "approved": false, "sections": [] },
+  "privacy": {
+    "approved": false,
+    "sections": []
+  },
   "education": [
-    ["In corso", "Politecnico di Milano", "Laurea triennale in Design della Comunicazione"],
-    ["Diploma", "Istituto Leardi", "Grafica e Comunicazione"]
+    [
+      "In corso",
+      "Politecnico di Milano",
+      "Laurea triennale in Design della Comunicazione"
+    ],
+    [
+      "Diploma",
+      "Istituto Leardi",
+      "Grafica e Comunicazione"
+    ]
   ],
   "experience": [
-    ["Set. 2026 — oggi", "Graphic designer", "Esperienza professionale in corso."],
-    ["2025", "Track and Field Academy", "Sviluppo del sito web."],
+    [
+      "Set. 2026 — oggi",
+      "Graphic designer",
+      "Esperienza professionale in corso."
+    ],
+    [
+      "2025",
+      "Track and Field Academy",
+      "Sviluppo del sito web."
+    ],
     [
       "2024",
       "Grafica e fotografia",
@@ -29,5 +48,17 @@
       "DeGrafic",
       "Tirocinio come junior graphic designer. Supporto all’identità visiva di un ristorante e alla preparazione dei materiali per la stampa."
     ]
-  ]
+  ],
+  "categories": [
+    "Brand Identity",
+    "Graphic Design",
+    "Typography",
+    "Editorial Design",
+    "Photography",
+    "Web Design",
+    "Digital Design",
+    "Motion Design",
+    "Personal Projects"
+  ],
+  "software": []
 }

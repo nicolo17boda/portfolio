@@ -119,6 +119,7 @@ export async function build({
             crossorigin
           />
           <script src="/theme.js"></script>
+          <script src="/interactions.js" defer></script>
           <link rel="stylesheet" href="/style.css" />
         </head>
         <body>
@@ -208,7 +209,7 @@ export async function build({
         await Promise.all(
           list.map(
             async (p) =>
-              /* HTML */ `<a class="card" href="/progetti/${p.slug}/"
+              /* HTML */ `<a class="card" data-category="${esc(p.category)}" href="/progetti/${p.slug}/"
                 >${p.cover
                   ? await image(p, p.cover)
                   : /* HTML */ `<div class="type-cover">${esc(p.title)}<span>↗</span></div>`}
@@ -228,7 +229,7 @@ export async function build({
     s.bio,
     /* HTML */ `<section class="hero">
         ${label('PORTFOLIO', 'DESIGN DELLA COMUNICAZIONE')}
-        <h1 class="wordmark">nik0z${brandMark('hero-mark')}</h1>
+        <div class="manifesto"><h1>Idee chiare.<br /><span>Forme</span><br />che parlano.</h1><div class="brand-panel">${brandMark('hero-mark')}<span>NIK0Z / SEGNO E IDENTITÀ</span></div></div>
         <div class="hero-bottom">
           <p class="identity">Nicolò · Graphic Designer</p>
           <div>
@@ -244,8 +245,9 @@ export async function build({
             ? /* HTML */ `<a class="big-link" href="/progetti/">Scopri i progetti ↗</a>`
             : empty}
       </section>
+      <section class="section disciplines">${label('02', 'IL MIO CAMPO DI GIOCO')}<h2>Tra immagini,<br />segni e interfacce.</h2><div class="discipline-list"><span>01 / Graphic design</span><span>02 / Fotografia</span><span>03 / Sviluppo web</span></div></section>
       <section class="contact-strip">
-        ${label('02', 'PARLIAMONE')}<a class="big-link" href="/contatti/"
+        ${label('03', 'PARLIAMONE')}<a class="big-link" href="/contatti/"
           >Le idee iniziano<br />da una conversazione.<span>↗</span></a
         >
       </section>`,
@@ -259,7 +261,7 @@ export async function build({
         <h1>Progetti<span class="count">(${String(projects.length).padStart(2, '0')})</span></h1>
         <p>Identità visiva, tipografia<br />e progetti digitali.</p>
       </div>
-      ${projects.length ? await cards(projects) : empty}`,
+      ${projects.length ? `<div class="filters" aria-label="Filtra i progetti" hidden><button type="button" data-filter="" aria-pressed="true">Tutti</button>${[...new Set([...(s.categories || []), ...projects.map(p => p.category)])].filter(c => projects.some(p => p.category === c)).map(c => `<button type="button" data-filter="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div><p class="filter-status" role="status" aria-live="polite"></p>` + await cards(projects) : empty}`,
   );
   const timeline = (rows) =>
     rows
@@ -449,14 +451,17 @@ export async function build({
     }
     await page(
       `/progetti/${p.slug}/`,
-      p.title,
-      p.description,
+      p.seoTitle || p.title,
+      p.seoDescription || p.description,
       /* HTML */ `${label(esc(p.year), esc(p.category))}
         <div class="page-heading"><h1>${esc(p.title)}</h1></div>
         <p class="intro">${esc(p.description)}</p>
         ${p.role ? /* HTML */ `<p class="role">Ruolo · ${esc(p.role)}</p>` : ''}${p.cover
           ? await image(p, p.cover, true)
           : ''}${[
+          ['Cliente', p.client],
+          ['Obiettivi', p.objectives],
+          ['Concept', p.concept],
           ['Contesto', p.context],
           ['Sviluppo', p.development],
           ['Risultato', p.result],
