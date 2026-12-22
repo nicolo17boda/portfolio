@@ -23,10 +23,18 @@ test('pagine informative raggiungibili, nessun tracker o modulo nel sito generat
       for (const legal of ['privacy', 'cookie', 'termini', 'recesso'])
         assert.ok(html.includes(`href="/${legal}/"`));
       assert.match(html, /<main id="main" tabindex="-1">/);
-      assert.doesNotMatch(html, /<(script|iframe|form|input)\b/i);
+      assert.doesNotMatch(html, /<(iframe|form|input)\b/i);
       assert.doesNotMatch(html, /\b(?:src|poster)="https?:\/\//i);
       assert.doesNotMatch(html, /®/);
-      for (const img of html.matchAll(/<img\b[^>]*>/g)) assert.match(img[0], /alt="[^"]+"/);
+      assert.deepEqual(
+        [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map((match) => match[0]),
+        ['<script src="/theme.js"></script>'],
+      );
+      assert.match(html, /data-theme-toggle/);
+      for (const img of html.matchAll(/<img\b[^>]*>/g)) {
+        assert.match(img[0], /alt="[^"]*"/);
+        if (/alt=""/.test(img[0])) assert.match(img[0], /aria-hidden="true"/);
+      }
     }
     const cookie = await readFile(path.join(out, 'cookie/index.html'), 'utf8');
     assert.match(cookie, /non ci sono cookie facoltativi/);
@@ -52,5 +60,12 @@ test('contrasto dei colori del testo e del focus', async () => {
     (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.min(luminance(a), luminance(b)) + 0.05);
   assert.ok(ratio(color('ink'), color('paper')) >= 4.5);
   assert.ok(ratio(color('accent'), color('paper')) >= 4.5);
-  assert.ok(ratio(color('accent'), '#dedbd0') >= 3);
+  const dark = css.match(/:root\[data-theme='dark'\]\s*\{([^}]+)\}/)[1];
+  const darkColor = (name) => dark.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`))[1];
+  assert.ok(ratio(darkColor('ink'), darkColor('paper')) >= 4.5);
+  assert.ok(ratio(darkColor('accent'), darkColor('paper')) >= 4.5);
+  for (const name of ['logo.svg', 'mark.svg', 'mark-light.svg']) {
+    const svg = await readFile(new URL(`../public/brand/${name}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(svg, /<rect\b/);
+  }
 });

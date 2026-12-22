@@ -22,9 +22,9 @@ Ambito: repository locale, generatore statico e server di anteprima. Nessun test
 ## Protezioni implementate
 
 - Server di anteprima limitato a localhost, con soli metodi GET/HEAD, controllo dei percorsi reali e risposte prive di dettagli interni.
-- Intestazioni CSP (script, connessioni, oggetti, form e framing disabilitati), `nosniff`, Referrer-Policy e Permissions-Policy.
+- Intestazioni CSP (script solo dallo stesso sito, script inline disabilitati; connessioni, oggetti, form e framing disabilitati), `nosniff`, Referrer-Policy e Permissions-Policy.
 - File `dist/_headers` generato per hosting che supportano questo formato. **Non viene applicato automaticamente da ogni provider**, né da Live Server di VS Code. Per gli altri server configurare intestazioni equivalenti nel provider; il solo file nel repository non attiva la protezione.
-- Build con blocco dei file nascosti, dei symlink e delle estensioni inattese in `public/`. Non inserire segreti neppure nei formati ammessi: i file di `public/` sono pubblici.
+- Build con blocco dei file nascosti, dei symlink e delle estensioni inattese in `public/`. L’unico file JavaScript ammesso è `public/theme.js`, dedicato alla preferenza visiva. Non inserire segreti neppure nei formati ammessi: i file di `public/` sono pubblici.
 
 ## Verifica al deploy
 

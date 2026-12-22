@@ -20,9 +20,17 @@ export async function legalPages(page, site, esc) {
     'Cookie policy',
     /* HTML */ `<h2>Cookie e tracciamento</h2>
       <p>
-        Il codice di questo portfolio non imposta cookie, non usa memoria locale del browser e non
-        integra analytics, pixel pubblicitari, SDK esterni o contenuti incorporati di terze parti. I
-        caratteri sono quelli disponibili sul dispositivo e le risorse del sito sono locali.
+        Il codice di questo portfolio non imposta cookie e non integra analytics, pixel
+        pubblicitari, SDK esterni o contenuti incorporati di terze parti. Il font Plus Jakarta Sans
+        è ospitato sullo stesso sito, senza richieste a Google Fonts da parte dei visitatori. Le
+        risorse del sito sono locali.
+      </p>
+      <h2>Preferenza del tema</h2>
+      <p>
+        Quando scegli il tema chiaro o scuro, il browser salva soltanto questa preferenza sul tuo
+        dispositivo, con la chiave nik0z-theme. Non viene inviata al server e non viene usata per
+        tracciarti. Rimane finché la sostituisci o cancelli i dati del sito dal browser. Se la
+        memoria locale è disabilitata, il pulsante funziona comunque per la pagina aperta.
       </p>
       <h2>Scelte e consenso</h2>
       <p>

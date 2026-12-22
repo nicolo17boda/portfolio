@@ -3,7 +3,7 @@ import path from 'node:path';
 
 export const securityHeaders = {
   'Content-Security-Policy':
-    "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
   'X-Frame-Options': 'DENY',
@@ -11,7 +11,7 @@ export const securityHeaders = {
 };
 
 // Solo file destinati alla pubblicazione; nessun collegamento a file esterni.
-export async function assertPublishable(directory) {
+export async function assertPublishable(directory, publicRoot = directory) {
   const allowed = new Set([
     '.css',
     '.svg',
@@ -35,8 +35,12 @@ export async function assertPublishable(directory) {
     if (entry.name.startsWith('.') || entry.isSymbolicLink()) {
       throw new Error(`File nascosto o collegamento non pubblicabile: ${file}`);
     }
-    if (entry.isDirectory()) await assertPublishable(file);
-    else if (!entry.isFile() || !allowed.has(path.extname(entry.name).toLowerCase())) {
+    if (entry.isDirectory()) await assertPublishable(file, publicRoot);
+    else if (
+      !entry.isFile() ||
+      (!allowed.has(path.extname(entry.name).toLowerCase()) &&
+        !(directory === publicRoot && entry.name === 'theme.js'))
+    ) {
       throw new Error(`Tipo di file non pubblicabile: ${file}`);
     }
   }

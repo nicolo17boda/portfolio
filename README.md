@@ -1,6 +1,6 @@
 # nik0z — portfolio
 
-Sito statico senza dipendenze, JavaScript nel browser, cookie o risorse remote. Node.js 20+ per generare il sito.
+Sito statico senza dipendenze, cookie o risorse remote. Un piccolo script locale gestisce il tema chiaro/scuro. Node.js 20+ per generare il sito.
 
 ## Avvio
 
@@ -53,12 +53,18 @@ Vedi [VERIFICHE.md](VERIFICHE.md) per l'esito dei 20 punti richiesti, le modific
 
 La pagina privacy è una **bozza noindex**, non un’informativa definitiva. Confermare con Nicolò nome completo e contatto del titolare, email professionale, posizione fiscale, hosting/CDN ed email provider. Documentare dati dei log, finalità e basi giuridiche, destinatari, conservazione, localizzazione, trasferimenti e garanzie; verificare accordi art. 28 dove applicabili. Compilare `privacy.sections` con oggetti `{ "title": "…", "text": "…" }` e impostare `approved: true` solo dopo aver verificato il testo rispetto ai servizi reali.
 
-Fornitori di produzione attivi: nessuno configurato. Font: di sistema. Analytics, pixel, embed e moduli: assenti. Il codice non usa cookie né memoria locale; non è stato aggiunto un banner. Riferimento: [Linee guida del Garante](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876). Eventuali nuove integrazioni richiedono una verifica prima dell’attivazione.
+Fornitori di produzione attivi: nessuno configurato. Font: Plus Jakarta Sans variabile, servito localmente in WOFF2 con licenza SIL OFL in `public/fonts/OFL.txt`. Analytics, pixel, embed e moduli: assenti. Il codice non usa cookie; salva solo la preferenza del tema in localStorage (`nik0z-theme`), senza inviarla al server; non è stato aggiunto un banner. Riferimento: [Linee guida del Garante](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876). Eventuali nuove integrazioni richiedono una verifica prima dell’attivazione.
 
 Sul dominio finale verificare HTTPS, protezione degli accessi amministrativi, redirect, pagina 404 effettiva e assenza di script aggiunti dal provider. Con profilo browser pulito controllare Network e Application (cookie/storage), sia prima sia dopo la navigazione. Questa verifica di produzione è pendente. Controllare anche diritti di pubblicazione, riservatezza, licenze, crediti e autorizzazioni per ritratti; rimuovere metadati e dati personali superflui da media e CV.
 
 ## Esito delle verifiche
 
-Build eseguita tramite runtime Node integrato: riuscita. Test con demo locale: archivio vuoto, pubblicazione e ritiro, esclusione delle bozze e relativi media, sitemap, escaping del titolo. Nessuna risorsa remota o script nel markup generato. CSS responsive, skip link, focus visibile e movimento ridotto implementati.
+Build eseguita tramite runtime Node integrato: riuscita. Test con demo locale: archivio vuoto, pubblicazione e ritiro, esclusione delle bozze e relativi media, sitemap, escaping del titolo. Nessuna risorsa remota; il solo script locale `theme.js` gestisce il tema. CSS responsive, skip link, focus visibile e movimento ridotto implementati.
 
 Verifica visiva desktop/smartphone e controllo rete/storage nel browser **ancora da eseguire**: il browser di questa sessione non è disponibile. Controllare home, archivio vuoto e demo pubblicata a 1440 e 390 px, navigazione Tab/Invio, zoom 200%, gallerie e video. `npm` non è disponibile nel PATH di questa sessione: per lo sviluppo ordinario serve Node.js installato.
+
+## Identità visiva
+
+Palette: blu `#00162b` e grigio chiaro `#efefef`. Logo SVG fornito dal proprietario, geometria invariata e colori adattati: `public/brand/logo.svg` (marchio blu senza riquadro), `mark.svg` (blu trasparente), `mark-light.svg` (chiaro trasparente). Favicon derivata dallo stesso simbolo. Il font Plus Jakarta Sans è locale, con subset latino e latino esteso e pesi variabili 200–800; nessuna richiesta a Google Fonts durante la navigazione. Fonte e licenza: https://github.com/google/fonts/tree/main/ofl/plusjakartasans.
+
+Il tasto sole/luna nell’intestazione cambia il tema di tutte le pagine. La prima visita segue la preferenza del dispositivo; una scelta manuale viene ricordata localmente. Il marchio è trasparente e usa il colore del testo. Senza JavaScript il sito resta navigabile e segue il tema del dispositivo, senza mostrare un tasto inattivo.

@@ -13,23 +13,71 @@
     <meta property="og:description" content="Informazioni sul trattamento dei dati personali." />
     <meta property="og:url" content="https://www.nik0z.it/privacy/" />
 
-    <meta name="theme-color" content="#f2f0e7" />
+    <meta name="theme-color" content="#00162b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="/theme.js"></script>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <a class="skip" href="#main">Salta al contenuto</a>
     <header>
-      <a class="logo" href="/" aria-label="nik0z — Home">nik0z</a>
-      <nav aria-label="Navigazione principale">
-        <a href="/progetti/">Progetti</a><a href="/chi-sono/">Chi sono</a
-        ><a href="/contatti/">Contatti</a>
-      </nav>
+      <a class="logo" href="/" aria-label="nik0z — Home"
+        ><svg
+          class="brand-mark"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="71.68 71.68 140.1 140.1"
+        >
+          <g fill="currentColor">
+            <polygon points="211.78 211.78 71.68 107.95 71.68 71.68 211.78 175.63 211.78 211.78" />
+            <polygon points="162.02 108.55 211.78 145.41 211.78 71.68 162.02 108.55" />
+            <polygon points="121.44 174.92 71.68 138.05 71.68 211.78 121.44 174.92" />
+          </g>
+        </svg>
+      </a>
+      <div class="header-actions">
+        <nav aria-label="Navigazione principale">
+          <a href="/progetti/">Progetti</a><a href="/chi-sono/">Chi sono</a
+          ><a href="/contatti/">Contatti</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-label="Tema scuro"
+          aria-pressed="false"
+          title="Passa al tema scuro"
+          hidden
+        >
+          <svg
+            class="theme-icon icon-moon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5a8.5 8.5 0 1 0 9.7 9.7Z" />
+          </svg>
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+            />
+          </svg>
+        </button>
+      </div>
     </header>
     <main id="main" tabindex="-1">
       <div class="eyebrow"><span>INFORMAZIONI</span><span>PRIVACY</span></div>
       <div class="page-heading">
-        <h1>Privacy<span class="orange">.</span></h1>
+        <h1>Privacy<span class="accent">.</span></h1>
       </div>
       <article class="prose">
         <p class="notice">
@@ -38,8 +86,10 @@
         <h2>Configurazione del sito</h2>
         <p>
           Questo portfolio statico non integra analytics, pixel, moduli, newsletter, account o
-          contenuti incorporati da servizi esterni. Font di sistema e media locali. Il codice non
-          imposta cookie e non utilizza localStorage o sessionStorage.
+          contenuti incorporati da servizi esterni. Font Plus Jakarta Sans e media serviti
+          localmente. Il codice non imposta cookie né utilizza sessionStorage. La sola preferenza
+          del tema chiaro o scuro viene salvata in localStorage con la chiave nik0z-theme, senza
+          invio al server. Puoi eliminarla cancellando i dati del sito dal browser.
         </p>
         <h2>Titolare e contatti</h2>
         <p>
@@ -97,7 +147,21 @@
       </article>
     </main>
     <footer>
-      <a class="logo" href="/">nik0z</a><span>© 2026 Nicolò</span>
+      <a class="logo" href="/" aria-label="nik0z — Home"
+        ><svg
+          class="brand-mark"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="71.68 71.68 140.1 140.1"
+        >
+          <g fill="currentColor">
+            <polygon points="211.78 211.78 71.68 107.95 71.68 71.68 211.78 175.63 211.78 211.78" />
+            <polygon points="162.02 108.55 211.78 145.41 211.78 71.68 162.02 108.55" />
+            <polygon points="121.44 174.92 71.68 138.05 71.68 211.78 121.44 174.92" />
+          </g>
+        </svg> </a
+      ><span>© 2026 Nicolò</span>
       <nav class="legal-nav" aria-label="Informazioni legali">
         <a href="/privacy/">Privacy</a><a href="/cookie/">Cookie policy</a
         ><a href="/termini/">Termini e condizioni</a><a href="/recesso/">Diritto di recesso</a>

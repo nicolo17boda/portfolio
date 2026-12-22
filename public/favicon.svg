@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#f2f0e7" />
-  <text x="8" y="49" font-family="Arial" font-weight="bold" font-size="55" fill="#c63c17">n</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="71.68 71.68 140.1 140.1">
+  <g fill="#00162b">
+    <polygon points="211.78 211.78 71.68 107.95 71.68 71.68 211.78 175.63 211.78 211.78" />
+    <polygon points="162.02 108.55 211.78 145.41 211.78 71.68 162.02 108.55" />
+    <polygon points="121.44 174.92 71.68 138.05 71.68 211.78 121.44 174.92" />
+  </g>
 </svg>

@@ -7,11 +7,11 @@ Ambito confermato dal proprietario: portfolio non commerciale, senza acquisti o 
 | 1. Privacy policy | Presente in `/privacy/`, ancora bozza: identità/recapito del titolare e trattamento dei log dell'hosting da confermare. |
 | 2. Termini e condizioni | Aggiunti in `/termini/`, descrivono una vetrina gratuita, senza acquisti. |
 | 3. Recesso | `/recesso/` chiarisce l'assenza di acquisti sul sito; non esclude diritti per eventuali contratti separati. |
-| 4. Cookie policy | Aggiunta in `/cookie/`, descrive la configurazione senza cookie o tracciamento del codice locale. |
+| 4. Cookie policy | Aggiunta in `/cookie/`, descrive la configurazione senza cookie o tracciamento e la sola preferenza del tema salvata sul dispositivo. |
 | 5. Banner con rifiuta | Non applicabile alla configurazione attuale. Se vengono introdotti tracker, bloccarli prima del consenso e offrire rifiuto, scelte granulari e revoca. Verificare anche l'hosting. |
 | 6. Consensi preselezionati | Nessun modulo o consenso presente. |
 | 7. Minimizzazione | Nessun account, form, analytics o raccolta di dati nel browser. Log e conservazione dipendono dall'hosting. |
-| 8. SDK esterni | Nessuno nel codice; nessuna dipendenza npm, script o embed nel sito generato. |
+| 8. SDK esterni | Nessuno nel codice; nessuna dipendenza npm o embed. Solo lo script locale del tema, senza connessioni esterne. |
 | 9. Dark pattern | Nessun popup, scelta forzata, conto alla rovescia o percorso di acquisto. |
 | 10. Costi nascosti | Consultazione gratuita; nessun pagamento o abbonamento. |
 | 11. Recensioni finte | Nessuna recensione presente. |
@@ -22,7 +22,7 @@ Ambito confermato dal proprietario: portfolio non commerciale, senza acquisti o 
 | 16. Dati aziendali | Non aggiunti su indicazione del proprietario: vetrina non commerciale. Identità e contatto privacy restano una questione distinta. |
 | 17. Minori di 14 anni | Nessun servizio diretto ai minori basato sul consenso. Nessuna raccolta di età o documenti aggiunta; spiegazione nella bozza privacy. |
 | 18. Link descrittivi | Collegamenti informativi con etichette esplicite; link nel testo sottolineati. Verificare le etichette dei futuri progetti. |
-| 19. Licenze | Font di sistema, nessun font distribuito; nessuna immagine di progetto pubblicata. Il repository contiene LICENSE AGPL-3.0: non dimostra i diritti su marchi/media. Prima di aggiungerli conservare autore, provenienza, licenza, attribuzioni e autorizzazioni. |
+| 19. Licenze | Plus Jakarta Sans distribuito localmente con licenza SIL OFL inclusa in `public/fonts/OFL.txt`; logo SVG fornito dal proprietario e adattato alla palette. Nessuna immagine di progetto pubblicata. Il repository contiene LICENSE AGPL-3.0: non dimostra i diritti su marchi/media. Prima di aggiungerli conservare autore, provenienza, licenza, attribuzioni e autorizzazioni. |
 | 20. Cancellazione | Sezione nella privacy sui diritti e sui limiti della cancellazione; canale operativo da completare con il recapito del titolare. Nessun database utenti da cancellare. |
 
 ## Verifiche prima di rendere pubblico il sito

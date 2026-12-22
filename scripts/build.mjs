@@ -19,6 +19,13 @@ export async function build({
   projectsDir = path.join(root, 'content/projects'),
 } = {}) {
   const s = JSON.parse(await readFile(path.join(root, 'content/site.json'), 'utf8'));
+  const mark = (await readFile(path.join(root, 'public/brand/mark.svg'), 'utf8')).replace(
+    'fill="#00162b"',
+    'fill="currentColor"',
+  );
+  const brandMark = (className) =>
+    mark.replace('<svg ', `<svg class="${className}" aria-hidden="true" focusable="false" `);
+
   const siteUrl = new URL(s.url);
   if (siteUrl.protocol !== 'https:' || siteUrl.username || siteUrl.password)
     throw Error('URL del sito non valido');
@@ -102,30 +109,69 @@ export async function build({
           <meta property="og:description" content="${esc(description)}" />
           <meta property="og:url" content="${esc(s.url + route)}" />
           ${og ? /* HTML */ `<meta property="og:image" content="${esc(s.url + og)}" />` : ''}
-          <meta name="theme-color" content="#f2f0e7" />
+          <meta name="theme-color" content="#00162b" />
           <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+          <link
+            rel="preload"
+            href="/fonts/plus-jakarta-sans-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+          />
+          <script src="/theme.js"></script>
           <link rel="stylesheet" href="/style.css" />
         </head>
         <body>
           <a class="skip" href="#main">Salta al contenuto</a>
           <header>
-            <a class="logo" href="/" aria-label="nik0z — Home">nik0z</a>
-            <nav aria-label="Navigazione principale">
-              ${nav
-                .map(
-                  ([url, label]) =>
-                    /* HTML */ `<a
-                      href="${url}"
-                      ${route.startsWith(url) ? 'aria-current="page"' : ''}
-                      >${label}</a
-                    >`,
-                )
-                .join('')}
-            </nav>
+            <a class="logo" href="/" aria-label="nik0z — Home">${brandMark('brand-mark')}</a>
+            <div class="header-actions">
+              <nav aria-label="Navigazione principale">
+                ${nav
+                  .map(
+                    ([url, label]) =>
+                      /* HTML */ `<a
+                        href="${url}"
+                        ${route.startsWith(url) ? 'aria-current="page"' : ''}
+                        >${label}</a
+                      >`,
+                  )
+                  .join('')}
+              </nav>
+              <button
+                class="theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Tema scuro"
+                aria-pressed="false"
+                title="Passa al tema scuro"
+                hidden
+              >
+                <svg
+                  class="theme-icon icon-moon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5a8.5 8.5 0 1 0 9.7 9.7Z" />
+                </svg>
+                <svg
+                  class="theme-icon icon-sun"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                  />
+                </svg>
+              </button>
+            </div>
           </header>
           <main id="main" tabindex="-1">${body}</main>
           <footer>
-            <a class="logo" href="/">nik0z</a
+            <a class="logo" href="/" aria-label="nik0z — Home">${brandMark('brand-mark')}</a
             ><span
               >© ${new Date().getFullYear()}
               ${esc(s.legalName || s.name)}${s.vat ? ` · P. IVA ${esc(s.vat)}` : ''}${s.address
@@ -182,7 +228,7 @@ export async function build({
     s.bio,
     /* HTML */ `<section class="hero">
         ${label('PORTFOLIO', 'DESIGN DELLA COMUNICAZIONE')}
-        <h1 class="wordmark">nik0z<span class="asterisk" aria-hidden="true">✳</span></h1>
+        <h1 class="wordmark">nik0z${brandMark('hero-mark')}</h1>
         <div class="hero-bottom">
           <p class="identity">Nicolò · Graphic Designer</p>
           <div>
@@ -234,10 +280,10 @@ export async function build({
     s.bio,
     /* HTML */ `${label('02', 'CHI SONO')}
       <div class="page-heading">
-        <h1>Piacere,<br />sono Nicolò<span class="orange">.</span></h1>
+        <h1>Piacere,<br />sono Nicolò<span class="accent">.</span></h1>
       </div>
       <div class="bio-grid">
-        <span class="bio-mark" aria-hidden="true">n↗</span>
+        ${brandMark('bio-mark')}
         <div>
           <p class="intro">${esc(s.bio)}</p>
           ${s.portrait
@@ -260,7 +306,7 @@ export async function build({
     'Contatti e collaborazioni con Nicolò, graphic designer.',
     /* HTML */ `${label('03', 'CONTATTI')}
       <div class="page-heading">
-        <h1>Facciamo<br />due parole<span class="orange">↗</span></h1>
+        <h1>Facciamo<br />due parole<span class="accent">↗</span></h1>
       </div>
       <div class="contact-body">
         <p class="intro">
@@ -285,8 +331,10 @@ export async function build({
     <h2>Configurazione del sito</h2>
     <p>
       Questo portfolio statico non integra analytics, pixel, moduli, newsletter, account o contenuti
-      incorporati da servizi esterni. Font di sistema e media locali. Il codice non imposta cookie e
-      non utilizza localStorage o sessionStorage.
+      incorporati da servizi esterni. Font Plus Jakarta Sans e media serviti localmente. Il codice
+      non imposta cookie né utilizza sessionStorage. La sola preferenza del tema chiaro o scuro
+      viene salvata in localStorage con la chiave nik0z-theme, senza invio al server. Puoi
+      eliminarla cancellando i dati del sito dal browser.
     </p>
     <h2>Titolare e contatti</h2>
     <p>
@@ -346,7 +394,7 @@ export async function build({
     'Informazioni sul trattamento dei dati personali.',
     /* HTML */ `${label('INFORMAZIONI', 'PRIVACY')}
       <div class="page-heading">
-        <h1>Privacy<span class="orange">.</span></h1>
+        <h1>Privacy<span class="accent">.</span></h1>
       </div>
       <article class="prose">
         ${s.privacy.approved
@@ -442,7 +490,7 @@ export async function build({
     'Pagina non trovata',
     'Questa pagina non è disponibile.',
     /* HTML */ `<div class="page-heading">
-        <h1>Fuori pagina<span class="orange">.</span></h1>
+        <h1>Fuori pagina<span class="accent">.</span></h1>
       </div>
       <p>Il contenuto che cerchi non è disponibile.</p>
       <a class="text-link" href="/">Torna alla home ↗</a>`,

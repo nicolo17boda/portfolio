@@ -85,7 +85,7 @@ test('server: percorsi privati, symlink, metodi e intestazioni', async () => {
     }
     const page = await fetch(origin);
     assert.equal(page.status, 200);
-    assert.match(page.headers.get('content-security-policy'), /script-src 'none'/);
+    assert.match(page.headers.get('content-security-policy'), /script-src 'self'/);
     assert.equal(page.headers.get('x-content-type-options'), 'nosniff');
     assert.equal((await fetch(origin, { method: 'POST' })).status, 405);
     const head = await fetch(origin, { method: 'HEAD' });
