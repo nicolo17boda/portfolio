@@ -4,6 +4,14 @@ Sito statico senza dipendenze, JavaScript nel browser, cookie o risorse remote. 
 
 ## Avvio
 
+### Live Server (Go Live)
+
+Apri questa cartella `portfolio` in VS Code e premi **Go Live** nella barra in basso. La configurazione del progetto serve `dist/` su http://127.0.0.1:5500, così pagine, CSS e immagini hanno la radice corretta. Se Live Server è già attivo, fermalo e riavvialo per applicare le impostazioni. Apri l'indirizzo senza aggiungere `/dist/`.
+
+La cartella `dist/` è già presente e l'anteprima può essere aperta subito. Dopo modifiche a `content/`, `public/` o al generatore, esegui `npm run build`: Live Server aggiorna l'anteprima dei file generati.
+
+### Server Node.js
+
 ```sh
 npm run dev
 ```
@@ -38,6 +46,10 @@ Video solo locali; inserisci sottotitoli e trascrizione quando necessari. `conte
 Modifica `content/site.json`: bio, formazione, esperienze, email, profili, dati professionali. Nessun recapito è inventato. Per CV e ritratto inserisci i file in `public/` e configura `cv: "/cv.pdf"` o `portrait: "/ritratto.webp"`. I valori vuoti nascondono questi elementi. Non mettere file privati in `public/`: tutto il suo contenuto viene pubblicato. Il nome completo, la partita IVA, la sede e le iscrizioni, quando applicabili, sono configurabili nel footer.
 
 ## Prima della pubblicazione
+
+Vedi [SICUREZZA.md](SICUREZZA.md) per la verifica dei 14 scenari di attacco. La build genera `dist/_headers`: le intestazioni si applicano solo sugli hosting compatibili, altrimenti vanno configurate nel provider. Il server Node locale le applica direttamente. Pubblicare esclusivamente `dist/`; `public/` accetta solo i tipi di risorse previsti e rifiuta file nascosti o symlink.
+
+Vedi [VERIFICHE.md](VERIFICHE.md) per l'esito dei 20 punti richiesti, le modifiche e i controlli ancora da completare. Il sito è una vetrina personale non commerciale. Le pagine `/cookie/`, `/termini/` e `/recesso/` sono collegate nel footer e restano bozze noindex in attesa della verifica finale.
 
 La pagina privacy è una **bozza noindex**, non un’informativa definitiva. Confermare con Nicolò nome completo e contatto del titolare, email professionale, posizione fiscale, hosting/CDN ed email provider. Documentare dati dei log, finalità e basi giuridiche, destinatari, conservazione, localizzazione, trasferimenti e garanzie; verificare accordi art. 28 dove applicabili. Compilare `privacy.sections` con oggetti `{ "title": "…", "text": "…" }` e impostare `approved: true` solo dopo aver verificato il testo rispetto ai servizi reali.
 
